@@ -1,0 +1,566 @@
+{
+ "date": "2026-12-03",
+ "issueNo": 8,
+ "title": "Fintech & Architecture Briefing — Thursday 3 Dec 2026",
+ "window": "30 Nov – 2 Dec 2026",
+ "docUrl": "https://claude.ai/artifact/DN26GU3wr1k2PPKD8nozDS",
+ "note": "Thursday edition covering Monday 30 Nov to Wednesday 2 Dec. Nothing from issue 7 is repeated; the CyberStrikeAI item is marked as an update to issue 7's ARTEX item. No earlier issue had a CNCF section, so this edition includes the one-time catch-up on the Q3 2026 State of Cloud Native Development report and the Q3 2026 Technology Radar. Every figure was checked against the CNCF PDFs. I ran 22 searches and fetched the EBA, ESMA, CNCF (report pages, PDFs and blog), the InfoQ feeds, the Azure Updates RSS feed, the Microsoft Security blog, the .NET support-policy page and the Medium tag feeds directly. This session's network policy blocks news.azure.com (so news.microsoft.com/tag/azure was tried, and is also blocked), azure.microsoft.com/blog, devblogs.microsoft.com and several news sites. Microsoft items therefore rest on Azure Updates, the Security blog, the .NET support page and InfoQ. The BRED item rests on Reuters wire copy as syndicated, because Reuters could not be opened. The November Software Architects' Newsletter archive could not be opened, so it is skipped again. Medium summaries come from feed previews. Sections 2, 3, 5, 6 and 7 were quiet. Merged 9 overlapping posts into 4 items. The editable copy is an HTML page, because the Docs connector is not attached. No Projects tool was available, so the Projects copy and the backfill were skipped.",
+ "sixty": [
+  {
+   "t": ".NET 8 and .NET 9 have been out of support since 10 Nov. The 8 Dec Patch Tuesday will be the first with no fixes for them, so any .NET 8 service on AKS now needs a dated move to .NET 10 LTS.",
+   "id": "ms-dotnet8-eos"
+  },
+  {
+   "t": "BRED Banque Populaire shut its app and online banking after a 1 Dec cyberattack and confirmed a data leak. It is the second French bank incident in a month.",
+   "id": "sec-bred"
+  },
+  {
+   "t": "ESMA and national supervisors will examine firms' AI use (chatbots, decision support, governance, third-party AI) in a 2027 Common Supervisory Action.",
+   "id": "esma-ai-csa"
+  },
+  {
+   "t": "CNCF catch-up: 21.2M cloud native developers (about 41% of all), and 93% of developers say their organisation runs DevOps standardisation or an internal developer platform, up from 77% a year ago.",
+   "id": "cncf-socnd"
+  },
+  {
+   "t": "InfoQ pick: DoorDash cut LLM search-grounding costs by over 98% by putting retrieval behind its own gateway, separate from the model.",
+   "id": "infoq-doordash"
+  },
+  {
+   "t": "Microsoft adds a trace-to-optimizer loop to Foundry agents (Insights GA, optimizer in preview), and Azure PostgreSQL gets immutable point-in-time backups (preview).",
+   "id": "ms-foundry-optimizer"
+  }
+ ],
+ "sections": [
+  {
+   "id": "reg",
+   "n": "1",
+   "title": "European regulation & supervision",
+   "short": "Regulation",
+   "quiet": "Also: the AI Act's Art. 50(2) marking duty for generative systems already on the market applied from 2 Dec, as flagged in issue 7. The EBA's MREL dashboard (2 Dec) showed stable requirements. There were no new DORA, PSD3/PSR, FiDA or AMLA texts.",
+   "items": [
+    {
+     "id": "esma-ai-csa",
+     "h": "ESMA and national supervisors will examine how firms use AI in investment services during 2027",
+     "date": "1 Dec",
+     "flag": {
+      "k": "watch",
+      "t": "Supervision 2027"
+     },
+     "s": "ESMA and the national competent authorities are launching a Common Supervisory Action on the use of AI and other innovative technologies in MiFID II investment services. It covers client-facing chatbots and virtual assistants, tools that support investment and portfolio decisions, accountability for AI outputs, approval and monitoring of new uses, staff training, oversight of third-party and public AI tools, and safeguards against inaccurate output and bias, with human oversight. It adds no new rules.",
+     "w": "Our investment-services and wealth channels fall in scope. Supervisors will ask for an AI inventory, an approval workflow and evidence of human oversight, so the agent registry and evaluation logs we are designing for Foundry should be built to produce that evidence. HCMC questionnaires are likely in 2027.",
+     "l": [
+      {
+       "t": "ESMA, 1 Dec 2026",
+       "u": "https://www.esma.europa.eu/press-news/esma-news/esma-and-national-authorities-examine-use-ai-investment-services"
+      }
+     ]
+    },
+    {
+     "id": "eba-stablecoins",
+     "h": "EBA report: stablecoins are growing fast, USDC dominates EU e-money tokens, and euro tokens hold about 1%",
+     "date": "1 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "MiCA"
+     },
+     "s": "The EBA puts global stablecoin capitalisation above USD 305bn (September 2026). The EU has 45 e-money tokens, but USDC makes up over 95% of their observable value, and euro tokens about 1%; four credit institutions issue euro EMTs directly. The EBA flags reserve-asset management, concentration on service providers and blockchains, and cross-border liquidity stress for closer monitoring, without new requirements.",
+     "w": "If the bank looks at issuing a euro EMT or settling tokenised assets (see issue 6 on DLT collateral from June 2027), the supervisory focus will be reserves, provider concentration and liquidity runs. Treat any EMT custody or issuance pilot as a DORA third-party and liquidity-risk case from day one.",
+     "l": [
+      {
+       "t": "EBA, 1 Dec 2026",
+       "u": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-report-highlights-rapid-stablecoin-market-growth-market-concentration-and-need-enhanced-scrutiny"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "n": "2",
+   "title": "Payments",
+   "short": "Payments",
+   "quiet": "Nothing material. No digital euro trilogue result has been reported since 18 Nov, so the year-end political agreement target is at risk. There were no TIPS, SEPA Inst, Wero or EPC releases in the window.",
+   "items": []
+  },
+  {
+   "id": "gr",
+   "n": "3",
+   "title": "Greece",
+   "short": "Greece",
+   "quiet": "There was no Bank of Greece, HBA, DIAS/IRIS or systemic-bank technology news for 30 Nov – 2 Dec.",
+   "items": []
+  },
+  {
+   "id": "sec",
+   "n": "4",
+   "title": "Payment & banking security",
+   "short": "Security",
+   "quiet": null,
+   "items": [
+    {
+     "id": "sec-bred",
+     "h": "BRED Banque Populaire suspends its app and online banking after a 1 Dec cyberattack and confirms a data leak",
+     "date": "1–2 Dec",
+     "flag": {
+      "k": "urgent",
+      "t": "Incident"
+     },
+     "s": "BRED said it was hit by a cyberattack on 1 December. It temporarily suspended the online banking portal and mobile app and halted some operations to prevent fraud. It confirmed a data leak but had not identified any financial impact or fraud; reports put affected customers at under 3% of its 1.7M base, and the case has reportedly been notified to the CNIL. No group has claimed it, and BRED says it is not comparable to the November Crédit Mutuel Arkéa case (issue 2), which involved fraudulent transfers.",
+     "w": "Two French bank incidents in a month suggest a campaign against French-speaking retail banks. Rehearse our own decision to take digital channels offline: who decides, which flags in APIM and the mobile back end are pulled, how IRIS and SEPA Inst flows are held, and how a DORA major-incident report is filed within 4 hours.",
+     "l": [
+      {
+       "t": "Reuters via WHTC, 2 Dec 2026",
+       "u": "https://whtc.com/2026/12/02/french-bank-bred-banque-populaire-hit-by-cyberattack-on-december-1/"
+      }
+     ]
+    },
+    {
+     "id": "sec-cyberstrike",
+     "h": "Update to issue 7 (ARTEX): Microsoft links Linux server intrusions to the AI-assisted CyberStrikeAI framework",
+     "date": "1 Dec",
+     "flag": {
+      "k": "watch",
+      "t": "Threat"
+     },
+     "s": "A week after the ARTEX report, Microsoft describes intrusions run through a threat-actor-controlled instance of CyberStrikeAI, a self-hosted \"AI-native\" pentest platform with agent planning, multi-agent workflows, web-shell management and C2. The anchor case was an ISP; similar patterns appeared at a telecom and payments provider, a government body and others. The attackers got shell execution through PHP, WebLogic, Talend and Next.js applications, harvested credentials from configuration files, and used NTLM relay and AD CS tooling.",
+     "w": "WebLogic, Talend-style integration servers and credentials in config files are all present in a bank estate (including TIBCO and IBM i connection configs). Add these to the secrets sweep and WAF review proposed in issue 7, and restrict egress from Linux integration hosts.",
+     "l": [
+      {
+       "t": "Microsoft Security blog, 1 Dec 2026",
+       "u": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arch",
+   "n": "5",
+   "title": "Solution architecture & backend",
+   "short": "Architecture",
+   "quiet": "Confluent, TIBCO, IBM i and Databricks had nothing material on 30 Nov – 2 Dec. See sections 8, 10 and 11 for architecture write-ups, Azure and CNCF.",
+   "items": []
+  },
+  {
+   "id": "ai",
+   "n": "6",
+   "title": "Enterprise AI in banking",
+   "short": "AI",
+   "quiet": "No new European bank GenAI production deployments or EBA/ECB AI guidance in the window. The supervisory AI item is ESMA's 2027 review (section 1); agent tooling is in sections 8 and 10.",
+   "items": []
+  },
+  {
+   "id": "ind",
+   "n": "7",
+   "title": "Industry moves",
+   "short": "Industry",
+   "quiet": "No material core-banking deals or European fintech funding rounds in the window.",
+   "items": []
+  },
+  {
+   "id": "infoq",
+   "n": "8",
+   "title": "From InfoQ",
+   "short": "InfoQ",
+   "quiet": "The November Software Architects' Newsletter could not be opened, so it is skipped. InfoQ's .NET feed had nothing in the window.",
+   "items": [
+    {
+     "id": "infoq-doordash",
+     "h": "AI architecture: DoorDash cuts LLM search costs by 98% by decoupling retrieval from reasoning",
+     "date": "30 Nov",
+     "flag": {
+      "k": "watch",
+      "t": "Pattern"
+     },
+     "s": "DoorDash built Decoupled Search Grounding, a gateway that does web retrieval itself, with interchangeable search providers and caching, and passes the results to the model rather than paying for the model's native search grounding. In production query-intent evaluations it cut search costs by more than 98% with comparable accuracy.",
+     "w": "The same split applies to our RAG designs: keep retrieval (Databricks vector search, internal APIs, document stores) behind our own gateway with caching and access control, and keep the model replaceable. It also keeps customer data out of a model provider's search tooling.",
+     "l": [
+      {
+       "t": "InfoQ, 30 Nov 2026",
+       "u": "https://www.infoq.com/news/2026/11/doordash-decoupled-search/"
+      }
+     ]
+    },
+    {
+     "id": "infoq-uber-ads",
+     "h": "Architecture & Design: Uber rebuilds its ads marketplace with isolated fleets from one codebase",
+     "date": "2 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "Resilience"
+     },
+     "s": "Uber split its ads marketplace into supply, orchestration and demand-provider layers so it can add ad formats and buying models without rewiring the core. Provider failures are isolated, and separate production fleets run from a shared codebase.",
+     "w": "This is a model for our payment and channel hubs: one codebase on AKS, but separate deployments per critical channel (cards, IRIS, SEPA Inst, open banking) so one provider's failure or load spike cannot take down the others.",
+     "l": [
+      {
+       "t": "InfoQ, 2 Dec 2026",
+       "u": "https://www.infoq.com/news/2026/12/uber-generalized-ads-marketplace/"
+      }
+     ]
+    },
+    {
+     "id": "infoq-repo-rules",
+     "h": "AI architecture: turning tribal knowledge into rules that AI coding agents must follow",
+     "date": "2 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "AI SDLC"
+     },
+     "s": "In this presentation Jeff Smith argues that retrieval over a codebase cannot surface undocumented architectural constraints. He shows how to extract those constraints and enforce them as durable codebase rules across the lifecycle.",
+     "w": "Our .NET and integration estates carry many unwritten rules (no direct IBM i calls outside TIBCO, idempotency keys on payment APIs, approved NuGet feeds). Writing them as machine-checked rules is the precondition for letting coding agents work on these repos.",
+     "l": [
+      {
+       "t": "InfoQ presentation, 2 Dec 2026",
+       "u": "https://www.infoq.com/presentations/ai-coding-agents-repo-rules/"
+      }
+     ]
+    },
+    {
+     "id": "infoq-ai-budgets",
+     "h": "Architecture & Design: set cost and latency budgets for every AI feature before you build it",
+     "date": "2 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "AI design"
+     },
+     "s": "This article notes that with metered inference APIs, serving cost dominates and response latency is largely outside the team's control. It recommends fixing a per-interaction cost limit and a per-response wait limit up front, so model, caching and fallback choices are deliberate.",
+     "w": "Add a cost-per-interaction and p95 latency budget to the SAB template for every GenAI use case, alongside the AI Gateway token quotas we discussed in issue 7.",
+     "l": [
+      {
+       "t": "InfoQ article, 2 Dec 2026",
+       "u": "https://www.infoq.com/articles/mobile-ai-cost-latency-budgets/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "n": "9",
+   "title": "Top 3 from Medium",
+   "short": "Medium",
+   "quiet": null,
+   "items": [
+    {
+     "id": "md-mirror",
+     "h": "You Can't Integrate With a System You Can't Change. You Can Only Mirror It. — Ilia Alakov (tag: kafka)",
+     "date": "1 Dec",
+     "flag": null,
+     "s": "Starts from the system every company has, the one that owns the money and that you are not allowed to change, and argues that integration with it means mirroring its state rather than changing it. Summary from the feed preview.",
+     "w": "This is the IBM i core: mirror its state into Kafka (CDC plus events) and build new .NET services on the mirror, rather than adding more TIBCO calls into the core.",
+     "l": [
+      {
+       "t": "Medium — Ilia Alakov",
+       "u": "https://medium.com/@alakov.ilia/you-cant-integrate-with-a-system-you-can-t-change-you-can-only-mirror-it-c2d242f4a905"
+      }
+     ]
+    },
+    {
+     "id": "md-upi-clocks",
+     "h": "UPI Payment System Design: How I'd Handle 'Payment Pending' With Three Clocks — Santosh Yadav (tag: payments)",
+     "date": "2 Dec",
+     "flag": null,
+     "s": "India's NPCI lets a bank query a stuck UPI payment three times, the first after 60 seconds. The author designs pending-payment handling around those three timers. Summary from the feed preview.",
+     "w": "IRIS and SEPA Inst have the same 'unknown outcome' problem. Timer-driven status inquiry, rather than blind retries, is the pattern our instant-payments hub should use.",
+     "l": [
+      {
+       "t": "Level Up Coding (Medium) — Santosh Yadav",
+       "u": "https://levelup.gitconnected.com/upi-payment-system-design-how-id-handle-payment-pending-with-three-clocks-785df9c24383"
+      }
+     ]
+    },
+    {
+     "id": "md-autoscale",
+     "h": "We Turned On Autoscaling. The Outage Scaled With It. — Saeed Habibi (tag: kubernetes)",
+     "date": "2 Dec",
+     "flag": null,
+     "s": "A post-mortem: the workers scaled out, the API went down, because both drew on the same database. Summary from the feed preview.",
+     "w": "KEDA or HPA scaling of Kafka consumers on AKS must be capped by the capacity of the shared database or IBM i back end behind them; connection pools and max replicas belong in the design review.",
+     "l": [
+      {
+       "t": "Medium — Saeed Habibi",
+       "u": "https://saeedhbi.medium.com/we-turned-on-autoscaling-the-outage-scaled-with-it-77c9c33d65ce"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "microsoft",
+   "n": "10",
+   "title": "Microsoft & Azure",
+   "short": "Microsoft",
+   "quiet": null,
+   "items": [
+    {
+     "id": "ms-dotnet8-eos",
+     "h": ".NET 8 and .NET 9 are out of support; 8 Dec Patch Tuesday is the first with no fixes for them",
+     "date": "10 Nov / 8 Dec",
+     "flag": {
+      "k": "urgent",
+      "t": "End of support 10 Nov 2026"
+     },
+     "s": "Microsoft's support policy confirms that .NET 8 (LTS) and .NET 9 (STS) both reached end of support on 10 Nov 2026, with 8.0.34 and 9.0.23 as their last patches. .NET 10 (LTS) and .NET 11 (STS, released 10 Nov) are both supported until 14 Nov 2028. Patch Tuesday is the second Tuesday of the month, so security fixes released on 8 Dec will not cover .NET 8 or 9.",
+     "w": "Any ASP.NET Core service, container base image or Azure Function still on .NET 8 or 9 is now running unpatched. Inventory them this week, target .NET 10 LTS (not 11) for the migration, and record the exception with a remediation date in the DORA ICT risk register.",
+     "l": [
+      {
+       "t": ".NET support policy (Microsoft)",
+       "u": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core"
+      }
+     ]
+    },
+    {
+     "id": "ms-foundry-optimizer",
+     "h": "Foundry adds an optimization loop for production agents (Insights GA, optimizer preview)",
+     "date": "30 Nov",
+     "flag": {
+      "k": "watch",
+      "t": "GA / preview"
+     },
+     "s": "Microsoft linked production traces, expert annotations and evaluations to an optimizer that proposes and ranks changes to an agent's instructions, skills and model. Insights is GA; the optimizer and training options are in preview. It builds on the multi-turn evaluation and human annotation features from Ignite (issue 7).",
+     "w": "This is the evaluation loop that supervisors such as ESMA will want to see. Use it for monitoring and evidence, but keep the bank's change control: no optimizer-proposed prompt or model change reaches production without SAB-approved review.",
+     "l": [
+      {
+       "t": "InfoQ, 30 Nov 2026",
+       "u": "https://www.infoq.com/news/2026/11/foundry-agent-optimizer-loop/"
+      }
+     ]
+    },
+    {
+     "id": "ms-pg-pitr",
+     "h": "Azure Database for PostgreSQL: immutable point-in-time backups (preview)",
+     "date": "30 Nov",
+     "flag": {
+      "k": "ctx",
+      "t": "Preview"
+     },
+     "s": "PITR Immutability stops point-in-time recovery backups from being deleted or modified during the configured retention period.",
+     "w": "Immutable backups are a standard ransomware control, and DORA's backup requirements expect them. Enable it on PostgreSQL workloads once GA and check that the SQL and Blob backups behind AKS services have the same protection.",
+     "l": [
+      {
+       "t": "Azure Updates, 30 Nov 2026",
+       "u": "https://azure.microsoft.com/updates?id=582185"
+      }
+     ]
+    },
+    {
+     "id": "ms-hyperscale-geo",
+     "h": "Azure SQL Database Hyperscale supports up to four geo-replicas (GA)",
+     "date": "30 Nov",
+     "flag": {
+      "k": "ctx",
+      "t": "GA"
+     },
+     "s": "Hyperscale databases can now have up to four geo-replicas for disaster recovery, regional read scale-out and migrations.",
+     "w": "Gives more room to keep an EU in-region replica plus a DR replica and a migration target at once. Factor it into exit and DR scenarios for Azure SQL-backed services.",
+     "l": [
+      {
+       "t": "Azure Updates, 30 Nov 2026",
+       "u": "https://azure.microsoft.com/updates?id=582195"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cncf",
+   "n": "11",
+   "title": "Cloud native insights (CNCF & SlashData)",
+   "short": "CNCF",
+   "quiet": null,
+   "items": [
+    {
+     "id": "cncf-socnd",
+     "h": "New report (catch-up) · Latest CNCF + SlashData research: State of Cloud Native Development Q3 2026",
+     "date": "10 Nov",
+     "flag": {
+      "k": "ctx",
+      "t": "New report"
+     },
+     "s": "From SlashData's 32nd Developer Nation survey (July–August 2026, 14,000+ respondents in 120 countries): 21.2M cloud native developers, about 41% of all developers, up from 15.6M in Q3 2025 and 19.9M in Q1 2026. 93% say their organisation uses DevOps standardisation or an internal developer platform (77% a year ago). 75% of cloud native developers use AI in their coding, against 55% of others; 67% are adding AI to their services against 38%. Of developers adding AI to services, 49% have agents in production (32% external-facing, 17% internal only) and 21% are testing. Among backend developers, 40% use API gateways, 30% microservices, 21% observability tools and 19% Kubernetes; chaos engineering (7%) and immutable infrastructure (8%) are rare. Hybrid cloud fell from 34% to 30% and multicloud from 26% to 21%.",
+     "w": "The low Kubernetes figure is mostly abstraction: developers behind a platform don't report the orchestrator. That supports our direction of hiding AKS behind golden paths. Cloud native developers prefer supervised AI (draft-and-review, spec-driven) to handing work to autonomous agents, which matches a bank's control model.",
+     "l": [
+      {
+       "t": "CNCF report page, Nov 2026",
+       "u": "https://www.cncf.io/reports/the-state-of-cloud-native-development-q3-2026/"
+      }
+     ]
+    },
+    {
+     "id": "cncf-radar",
+     "h": "New report (catch-up) · Latest CNCF + SlashData research: CNCF Technology Radar Q3 2026",
+     "date": "10 Nov",
+     "flag": {
+      "k": "ctx",
+      "t": "New report"
+     },
+     "s": "Based on 300+ professional developers. Observability: Prometheus and OpenTelemetry are Adopt; Cortex, Fluent Bit and Jaeger are Trial, and 99% of Fluent Bit users would recommend it. Infrastructure as code: OpenFeature and OpenTofu are Adopt, and OpenTofu has the largest user base and the highest recommendation (96%). Storage: Carina is the only Adopt. For AI workflows, teams building a custom IDP are the most likely to build a separate AI platform (38%), while teams curating third-party tools lean on AI vendor platforms (25%).",
+     "w": "Standardise AKS telemetry on OpenTelemetry with Prometheus-compatible metrics and Fluent Bit for logs. Evaluate OpenTofu as a hedge on Terraform licensing, and OpenFeature to decouple feature flags from any one vendor.",
+     "l": [
+      {
+       "t": "CNCF report page, Nov 2026",
+       "u": "https://www.cncf.io/reports/the-cncf-technology-radar-q3-2026/"
+      }
+     ]
+    },
+    {
+     "id": "cncf-takeaways",
+     "h": "Architect's takeaways for the bank from the Q3 2026 research",
+     "date": "10 Nov",
+     "flag": {
+      "k": "watch",
+      "t": "Architect's takeaway"
+     },
+     "s": "Five takeaways. (1) Platform: with 93% of developers behind standardised DevOps or an IDP, our AKS golden paths are the norm, not a luxury; fund them as a product. (2) Gateways first: API gateways (40%) are the most-used backend technology, so APIM policy and the AI Gateway are where to put governance. (3) Observability: only 21% of backend developers use observability tools, but OTel is Adopt; make OTel instrumentation part of the .NET service template. (4) Agents: half of AI-building teams already run agents in production, so agent identity, sandboxing and evaluation must be platform capabilities, not project work. (5) Resilience practice: chaos engineering at 7% is rare; a regular chaos test on payment flows would put us ahead of most and supports DORA testing.",
+     "w": "Bring takeaways 1, 4 and 5 to the SAB as 2027 platform roadmap items.",
+     "l": [
+      {
+       "t": "CNCF State of Cloud Native Development Q3 2026 (PDF)",
+       "u": "https://www.cncf.io/wp-content/uploads/2026/11/DN32-State-of-Cloud-Native-Development-261012-Updates.pdf"
+      }
+     ]
+    },
+    {
+     "id": "cncf-otel",
+     "h": "CNCF news: production lessons from scaling OpenTelemetry and measuring eBPF overhead",
+     "date": "2 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "CNCF news"
+     },
+     "s": "An SRE team scaled its OTel gateway collectors from 3 to 20 replicas and found duplicated cumulative counters inflating one API's rate to 6,801 req/s against 26.2 real; a stable writer label fixed it. One full-URL dimension produced 58,844 series (20% of the total) until reduced to routes (about 1,200). eBPF auto-instrumentation raised per-request CPU by 25%, so high-traffic core services stay uninstrumented.",
+     "w": "Directly usable for our OTel rollout on AKS: shard collectors by trace ID, label writers, ban raw URLs as metric dimensions, and do not put eBPF auto-instrumentation on high-volume payment paths without measuring it first.",
+     "l": [
+      {
+       "t": "CNCF blog, 2 Dec 2026",
+       "u": "https://www.cncf.io/blog/2026/12/02/lessons-from-production-scaling-opentelemetry-and-measuring-ebpf-overhead/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "deadlines": [
+  {
+   "iso": "2026-12-08",
+   "label": "8 Dec 2026",
+   "item": "Patch Tuesday: first .NET security release with no fixes for .NET 8 or 9",
+   "owner": "Dev / Platform"
+  },
+  {
+   "iso": "2026-12-10",
+   "label": "Dec 2026",
+   "item": "ESAs' annual refresh of the DORA critical ICT provider list (date unconfirmed)",
+   "owner": "Vendor risk"
+  },
+  {
+   "iso": "2026-12-10",
+   "label": "Dec 2026",
+   "item": "EBA final draft ITS on supervisory reporting",
+   "owner": "Regulatory reporting"
+  },
+  {
+   "iso": "2026-12-15",
+   "label": "Dec 2026",
+   "item": "Next digital euro trilogue (date to be confirmed)",
+   "owner": "Payments"
+  },
+  {
+   "iso": "2026-12-15",
+   "label": "Dec 2026",
+   "item": "Swift new timeline for deferred CBPR+ changes, including structured addresses",
+   "owner": "Payments"
+  },
+  {
+   "iso": "2026-12-15",
+   "label": "Dec 2026 – Jan 2027",
+   "item": "PSD3/PSR Official Journal publication expected",
+   "owner": "Payments / Compliance"
+  },
+  {
+   "iso": "2026-12-31",
+   "label": "Dec 2026",
+   "item": "Final PIR for the 12–13 Nov Microsoft 365 outage (overdue)",
+   "owner": "Vendor risk"
+  },
+  {
+   "iso": "2026-12-31",
+   "label": "31 Dec 2026",
+   "item": "EBA consultation on operational risk management RTS closes",
+   "owner": "Op risk / Architecture"
+  },
+  {
+   "iso": "2026-12-31",
+   "label": "31 Dec 2026",
+   "item": "Target for political agreement on the digital euro regulation",
+   "owner": "Payments"
+  },
+  {
+   "iso": "2027-01-01",
+   "label": "1 Jan 2027",
+   "item": "Azure AI Gateway paid billing starts",
+   "owner": "Cloud / Architecture"
+  },
+  {
+   "iso": "2027-01-04",
+   "label": "4 Jan 2027",
+   "item": "EBA consultation on joint-decision ITS closes",
+   "owner": "Risk"
+  },
+  {
+   "iso": "2027-01-06",
+   "label": "6 Jan 2027",
+   "item": "InfoQ certification cohorts start",
+   "owner": "Team development"
+  },
+  {
+   "iso": "2027-01-12",
+   "label": "12 Jan 2027",
+   "item": "Patch Tuesday (.NET 10 and 11 servicing)",
+   "owner": "Dev / Platform"
+  },
+  {
+   "iso": "2027-01-15",
+   "label": "Jan 2027",
+   "item": "Purview enhanced classification GA; Copilot prompt DLP previews",
+   "owner": "Security / Data"
+  },
+  {
+   "iso": "2027-01-15",
+   "label": "Jan 2027",
+   "item": "2027 EU-wide stress test formally starts",
+   "owner": "Risk / Data"
+  },
+  {
+   "iso": "2027-02-01",
+   "label": "Feb 2027",
+   "item": "ECB IT Risk Questionnaire",
+   "owner": "Risk / IT"
+  },
+  {
+   "iso": "2027-03-01",
+   "label": "2027",
+   "item": "ESMA/NCA Common Supervisory Action on AI in investment services (runs through 2027)",
+   "owner": "Compliance / AI"
+  }
+ ],
+ "agenda": [
+  {
+   "b": ".NET 8/9 end of support.",
+   "p": "Ask each domain for its list of .NET 8 and 9 services, images and Functions by 11 Dec. Agree a .NET 10 LTS migration plan with dates, and log exceptions in the DORA ICT risk register."
+  },
+  {
+   "b": "Digital-channel shutdown drill after BRED.",
+   "p": "Run a tabletop exercise: who decides to take the app and internet banking offline, what is switched off in APIM and the mobile back end, how IRIS and SEPA Inst are held, and how the 4-hour DORA notification is made. Add the CyberStrikeAI findings (WebLogic, integration servers, secrets in config files) to the issue 7 secrets sweep."
+  },
+  {
+   "b": "Platform roadmap from the CNCF research.",
+   "p": "Treat the AKS golden paths as a funded product. Make OpenTelemetry part of the .NET service template. Offer agent identity, sandboxing and evaluation as platform services. Pilot quarterly chaos tests on payment flows."
+  },
+  {
+   "b": "AI design-review gates.",
+   "p": "Add to the SAB template: a cost-per-interaction and p95 latency budget, retrieval behind our own gateway (the DoorDash pattern), an evaluation loop with change control, and evidence ready for ESMA's 2027 review."
+  }
+ ]
+}
