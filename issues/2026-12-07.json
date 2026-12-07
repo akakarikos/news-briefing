@@ -1,0 +1,469 @@
+{
+ "date": "2026-12-07",
+ "issueNo": 9,
+ "title": "Fintech & Architecture Briefing — Monday 7 Dec 2026",
+ "window": "3 – 6 Dec 2026",
+ "docUrl": "https://claude.ai/artifact/8pemQmeM3uKPDDDcyr1TPB",
+ "note": "Monday edition covering Thursday 3 Dec to Sunday 6 Dec 2026. Nothing from issue 8 is repeated. Two items fall just outside the window because issue 8 did not cover them: the ECB's digital euro progress report (2 Dec, reported 3 Dec) and two Ignite announcements that InfoQ wrote up on 4 and 6 Dec (HorizonDB GA and Foundry Local on Azure Local); both are marked. Both one-time catch-ups (Ignite, CNCF) ran in earlier issues, so section 11 is a single new Architect's takeaway checked against the CNCF PDF. I ran 22 searches and fetched the EBA (press page and factsheet PDF), ESMA, ECB, CNCF (blog, reports, announcements, report PDF), the InfoQ feeds and .NET page, the Azure Updates RSS feed, the Microsoft Security blog, Microsoft Tech Community posts and the Medium tag feeds directly. This session's network policy blocks news.azure.com (news.microsoft.com/tag/azure was not reachable either), azure.microsoft.com, devblogs.microsoft.com, finews.com and several news sites, so the Avaloq item rests on search excerpts of finews and Netzwoche, and .NET servicing news could not be checked on the .NET Blog. The November Software Architects' Newsletter still has no public archive page, so it is skipped. Medium summaries come from feed previews. Sections 3, 5, 6 and 7 were quiet. Merged 14 overlapping posts into 6 items. The editable copy is an HTML page, because the Docs connector is not attached. No Projects tool was available, so the Projects copy and the backfill were skipped.",
+ "sixty": [
+  {
+   "t": "Avaloq says intruders reached the repository it uses to ship software to banks (detected 26 Nov). It says no source code or client data was involved, but has not said whether packages could have been altered. Time to ask our vendors how releases are signed.",
+   "id": "avaloq-repo-breach"
+  },
+  {
+   "t": "EBA: 99% of EU banks use AI and 65% use AI agents, and over 72% of surveyed firms rely on the same model developer. Banks should start post-quantum migration now (high-risk uses by end-2030).",
+   "id": "eba-innovation-factsheet"
+  },
+  {
+   "t": "Digital euro: the ECB confirms a 12-month pilot from H2 2027 with 36 PSPs but no issuance date until the law passes; no trilogue deal yet, next rounds reportedly 9 and 16 Dec.",
+   "id": "digital-euro-progress"
+  },
+  {
+   "t": "InfoQ pick: AWS Greenlight proves agent policies with a solver and enforces them at the gateway, outside the agent. A pattern to copy on APIM / AI Gateway.",
+   "id": "infoq-aws-greenlight"
+  },
+  {
+   "t": "Azure: managed at-scale OpenTelemetry collection in Azure Monitor (preview); HorizonDB PostgreSQL GA with in-database vector search (Ignite follow-up).",
+   "id": "ms-monitor-otel-pipeline"
+  },
+  {
+   "t": "CNCF takeaway: developers are cutting deployment targets (2.0 to 1.7 on average); multicloud is down to 21%. Meet DORA exit needs through portability, not a second live cloud.",
+   "id": "cncf-takeaway-consolidation"
+  }
+ ],
+ "sections": [
+  {
+   "id": "reg",
+   "n": "1",
+   "title": "European regulation & supervision",
+   "short": "Regulation",
+   "quiet": "Also: the EBA published its 2027 calendar of statistical products (4 Dec). There were no new DORA, PSD3/PSR, FiDA, AMLA or AI Act texts in the window.",
+   "items": [
+    {
+     "id": "eba-innovation-factsheet",
+     "h": "EBA: 99% of EU banks use AI, 65% use AI agents, and 72% of firms depend on the same model developer",
+     "date": "3 Dec",
+     "flag": {
+      "k": "watch",
+      "t": "Supervisory focus"
+     },
+     "s": "The EBA's 2026 Innovation Trends Factsheet puts AI use at 99% of EU/EEA banks (+26 points since 2023), general-purpose AI at 92%, AI agents at 65% and cloud at 96%. Agentic AI in payments is still early: 5% in use, 8% piloting. In the EBA's survey of 86 institutions, more than 72% use models from the same developer, 44% contract directly with model developers, and 60% of AI providers host on their own cloud. 28% of banks expect to offer tokenised deposits, up from 17% two years ago. The EBA asks banks to start post-quantum migration now, aiming at end-2030 for high-risk and end-2035 for medium-risk uses.",
+     "w": "The 72% concentration figure is the supervisor's cue for DORA third-party questions on our Azure OpenAI dependency: we need a documented model-exit path (second model family behind the AI Gateway, evaluation sets that can be rerun). Start a cryptographic inventory now (TLS on APIM and AKS ingress, HSM keys, IBM i and TIBCO certificates) so the 2030 PQC target is a plan, not a scramble.",
+     "l": [
+      {
+       "t": "EBA Innovation Trends Factsheet 2026 (PDF)",
+       "u": "https://www.eba.europa.eu/sites/default/files/2026-12/32cc4974-3358-4712-b2ff-2b6b46565e48/EBA%20innovation%20trends%20factsheet.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "n": "2",
+   "title": "Payments",
+   "short": "Payments",
+   "quiet": "No Wero, EPC, TIPS or SEPA Inst releases in the window.",
+   "items": [
+    {
+     "id": "digital-euro-progress",
+     "h": "Digital euro: ECB sets a 12-month pilot from H2 2027 with 36 PSPs, but no issuance date until the law is adopted; no trilogue deal yet",
+     "date": "2–6 Dec",
+     "flag": {
+      "k": "watch",
+      "t": "Trilogue in Dec"
+     },
+     "s": "The ECB's progress report (covering Nov 2025 to Oct 2026, published 2 Dec) confirms a 12-month pilot from the second half of 2027 with 36 selected PSPs, two connectivity groupings (Nexi/Deutsche Telekom and Telefónica/Indra), and the Eurosystem acceptance-testing environment live since August 2026. Rulebook v0.91 is out; onboarding, liquidity management, NFC and certification rules are still being written. The ECB will set an issuance date only after the regulation is adopted, so the earlier 2029 target is no longer stated. No political agreement was reported in the window; press reports put the next trilogue at 9 or 16 Dec.",
+     "w": "Whether or not we are one of the 36 pilot PSPs, the integration work (wallet onboarding, waterfall/reverse-waterfall against the IBM i core, holding-limit checks, offline and NFC flows) will land on the same payment hub that runs IRIS and SEPA Inst. Keep a 2027 placeholder in the payments roadmap and watch the December trilogues.",
+     "l": [
+      {
+       "t": "ECB digital euro progress report, 2 Dec 2026",
+       "u": "https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.depro261202.en.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gr",
+   "n": "3",
+   "title": "Greece",
+   "short": "Greece",
+   "quiet": "No Bank of Greece, HBA, DIAS/IRIS or systemic-bank technology announcements for 3–6 Dec.",
+   "items": []
+  },
+  {
+   "id": "sec",
+   "n": "4",
+   "title": "Payment & banking security",
+   "short": "Security",
+   "quiet": "Also: BRED Banque Populaire (issue 8) reportedly reopened its app on 4 Dec. Ghana's central bank capped withdrawals after late-November attacks on several banks that the Governor attributed to an AI 'agent swarm'; the AI link is unconfirmed and some outages ran into December.",
+   "items": [
+    {
+     "id": "avaloq-repo-breach",
+     "h": "Avaloq: intruders accessed the repository it uses to distribute software to banks",
+     "date": "3 Dec",
+     "flag": {
+      "k": "urgent",
+      "t": "Vendor supply chain"
+     },
+     "s": "Core-banking vendor Avaloq said it detected unauthorised access on 26 Nov to an internal repository used to distribute binary software, holding third-party packages, compiled Avaloq packages and obsolete material. Avaloq says it held no source code, client configurations, production data or personal data, and that client production environments were not affected. It has not said how the attackers got in, how long they had access, or whether packages could have been altered. It follows a 1 Dec breach at Zurich private bank Maerki Baumann via an external IT provider.",
+     "w": "This is the scenario DORA's ICT third-party rules are written for: a vendor's software-distribution channel. Ask our core and integration vendors (IBM i software, TIBCO, card and payment vendors) how release packages are signed and how we verify them on receipt, and add signature and hash checks to our own deployment pipelines and NuGet/container feeds.",
+     "l": [
+      {
+       "t": "finews.com, 3 Dec 2026",
+       "u": "https://www.finews.com/news/english-news/74776-avaloq-security-incident-software-repository-cyberattack"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arch",
+   "n": "5",
+   "title": "Solution architecture & backend",
+   "short": "Architecture",
+   "quiet": "No material Confluent, TIBCO, IBM i, Databricks, Informatica or Appian news in the window. Architecture write-ups are in section 8; Azure items in section 10.",
+   "items": []
+  },
+  {
+   "id": "ai",
+   "n": "6",
+   "title": "Enterprise AI in banking",
+   "short": "AI",
+   "quiet": "No new European bank GenAI production deployments or EBA/ECB/BIS AI guidance in the window beyond the EBA factsheet (section 1). AWS re:Invent (30 Nov–4 Dec) centred on agent controls; the most relevant piece, formally verified agent policies, is in section 8.",
+   "items": []
+  },
+  {
+   "id": "ind",
+   "n": "7",
+   "title": "Industry moves",
+   "short": "Industry",
+   "quiet": "No material core-banking deals or European fintech funding rounds in the window. The Avaloq incident is in section 4.",
+   "items": []
+  },
+  {
+   "id": "infoq",
+   "n": "8",
+   "title": "From InfoQ",
+   "short": "InfoQ",
+   "quiet": "No .NET pick: InfoQ's .NET feed had nothing in the window. The November Software Architects' Newsletter has no public archive page, so it is skipped.",
+   "items": [
+    {
+     "id": "infoq-aws-greenlight",
+     "h": "AI architecture: AWS Greenlight drafts agent policies, proves them with a solver and enforces them outside the agent (preview)",
+     "date": "4 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "Pattern"
+     },
+     "s": "Greenlight drafts rules for an agent's tool calls from procedures, regulations and recorded traces. Automated reasoning then checks every sequence of calls against them, returning Verified, Not verified or Inconclusive. A human must approve the policies, which are then enforced at the gateway rather than inside the agent, so the agent keeps working if the service is down. Policies use Dogwood, an open extension of Cedar that can express conditions over earlier calls in the same session, such as cumulative limits.",
+     "w": "The product is AWS-only, but the pattern is the one to copy on Azure: agent permissions as declarative, testable policy enforced at APIM / AI Gateway, with session-level limits (e.g. total transfer amount per session). Ask Microsoft how Agent 365 and the MCP firewall can express the same, and make 'policy outside the agent' a SAB design rule.",
+     "l": [
+      {
+       "t": "InfoQ, 4 Dec 2026",
+       "u": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/"
+      }
+     ]
+    },
+    {
+     "id": "infoq-uber-autoclean",
+     "h": "Architecture & Design: Uber AutoClean removed 16,000 feature flags and 1M lines with agents boxed in by deterministic checks",
+     "date": "4 Dec",
+     "flag": null,
+     "s": "Deterministic tools do the rewrites and an AI agent only decides how a flag's permanent value propagates through callers. CI failures go to scoped fixers (a test fixer cannot touch production code), then an independent agentic review checks for added code, changed semantics and leftover agent artefacts. Any failed check abandons the change; only clean changes reach the owning team, which decides.",
+     "w": "A safe template for using coding agents on our .NET estate: narrow the agent's job, keep CI as the source of truth, add an independent reviewer, and keep the owning team's approval. Flag and dead-code clean-up in the payment services is a low-risk first use case.",
+     "l": [
+      {
+       "t": "InfoQ, 4 Dec 2026",
+       "u": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/"
+      }
+     ]
+    },
+    {
+     "id": "infoq-quepaxa",
+     "h": "Architecture & Design: Cloudflare adopts QuePaxa, a leaderless consensus algorithm, for wide-area coordination",
+     "date": "5 Dec",
+     "flag": null,
+     "s": "Cloudflare's experimental Meerkat coordination service uses QuePaxa (EPFL, SOSP 2023) because Raft and Paxos stall during leader failover on volatile wide-area links. Any node can propose; a short timeout lets others take over without detecting a leader failure. The trade-off: a wrong failure guess costs throughput rather than availability, and the fallback path needs one to three extra round trips.",
+     "w": "Context for our multi-region design: Kafka (KRaft), etcd on AKS and SQL geo-replication all rely on leader election, so a leader failover is the moment of unavailability. Make leader-failover time an explicit number in DR tests across Azure regions.",
+     "l": [
+      {
+       "t": "InfoQ, 5 Dec 2026",
+       "u": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "n": "9",
+   "title": "Top 3 from Medium",
+   "short": "Medium",
+   "items": [
+    {
+     "id": "medium-temporal-dotnet",
+     "h": "The Workflow Completed. The Write Happened Twice, Once, or Never — Mikhail Petrusheuski (tag: csharp)",
+     "date": "6 Dec",
+     "flag": null,
+     "s": "Runs a lost-acknowledgment scenario 240 times with Temporal and .NET and shows the outcomes, including a crash that silently drops the write while the workflow reports success. Summary from the feed preview; may be member-only.",
+     "w": "Durable workflow engines do not make side effects exactly-once. Our .NET payment orchestrations still need idempotency keys and a reconciliation step against the IBM i core.",
+     "l": [
+      {
+       "t": "TechFlows (Medium) — Mikhail Petrusheuski",
+       "u": "https://medium.com/techflows/the-workflow-completed-the-write-happened-twice-once-or-never-c5d74ec8020f"
+      }
+     ]
+    },
+    {
+     "id": "medium-plenipo-eudi",
+     "h": "Plenipo: an open source protocol to authorise AI agents with the EUDI Wallet — Fabio Lalli (tag: open-banking)",
+     "date": "6 Dec",
+     "flag": null,
+     "s": "Proposes that a person signs a mandate with precise limits from their own EUDI Wallet, the agent presents it with every request, and the bank verifies it. Summary from the feed preview.",
+     "w": "Agent-initiated payments will need a verifiable mandate, not shared credentials. This is a design to watch against PSD3/PSR strong customer authentication, and fits the agent-identity questions the EBA raises.",
+     "l": [
+      {
+       "t": "AI Advances (Medium) — Fabio Lalli",
+       "u": "https://aiadvances.org/plenipo-an-open-source-protocol-to-authorise-ai-agents-with-the-eudi-wallet-965369b63215"
+      }
+     ]
+    },
+    {
+     "id": "medium-retry-storms",
+     "h": "Retry Storms and Cascading Failures: A Simulation You Can Run — Software Engineering Knowledge (tag: microservices)",
+     "date": "6 Dec",
+     "flag": null,
+     "s": "A runnable simulation with measured results shows how retries meant to hide small failures multiply load until they cause the outage. It works through the amplification maths. Summary from the feed preview.",
+     "w": "Retries stacked across mobile back end, APIM, .NET services and TIBCO in front of IBM i multiply. Set one retry budget per call chain and use Polly/resilience-pipeline defaults with jitter and circuit breakers.",
+     "l": [
+      {
+       "t": "ProdRescue Engineering (Medium)",
+       "u": "https://medium.com/engineering-playbook/retry-storms-and-cascading-failures-a-simulation-you-can-run-the-math-behind-amplification-and-f2c3e7eda77c"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "microsoft",
+   "n": "10",
+   "title": "Microsoft & Azure",
+   "short": "Microsoft",
+   "quiet": ".NET: no release or servicing news in the window (the .NET Blog could not be reached). The 8 Dec Patch Tuesday is the first with no fixes for .NET 8 and 9 (issue 8). No Azure retirements were announced 3–6 Dec.",
+   "items": [
+    {
+     "id": "ms-monitor-otel-pipeline",
+     "h": "Preview: managed at-scale OpenTelemetry collection in the Azure Monitor pipeline",
+     "date": "3 Dec",
+     "flag": {
+      "k": "watch",
+      "t": "Preview"
+     },
+     "s": "Azure Monitor pipeline can now run OpenTelemetry data collection at scale as a managed service (public preview).",
+     "w": "This may replace the self-run OTel gateway collectors that issue 8's CNCF item showed are hard to scale. Pilot it for AKS telemetry, but check EU data residency and per-GB cost against Log Analytics before committing.",
+     "l": [
+      {
+       "t": "Azure Updates, 3 Dec 2026",
+       "u": "https://azure.microsoft.com/updates?id=582683"
+      }
+     ]
+    },
+    {
+     "id": "ms-appgw-server-header",
+     "h": "GA: Application Gateway can hide server-identifying headers and error pages",
+     "date": "3 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "GA"
+     },
+     "s": "Azure Application Gateway can now suppress gateway-identifying details in the Server response header and default error pages.",
+     "w": "A quick hardening win that penetration testers and TLPT teams routinely flag. Add it to the App Gateway baseline policy for internet-facing channels.",
+     "l": [
+      {
+       "t": "Azure Updates, 3 Dec 2026",
+       "u": "https://azure.microsoft.com/updates?id=582734"
+      }
+     ]
+    },
+    {
+     "id": "ms-horizondb-ga",
+     "h": "GA (Ignite follow-up): Azure HorizonDB, PostgreSQL with separated storage, 15 readers, in-database vector search and Fabric mirroring",
+     "date": "17 Nov / 4 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "GA"
+     },
+     "s": "Announced GA at Ignite in 13 regions and written up by InfoQ on 4 Dec: compute writes only the WAL to a shared storage layer, databases reach 128 TB, one writer serves up to 15 readers, failover is under five seconds and every database is zone-redundant. It adds pgvector with DiskANN, BM25 and hybrid search, SQL functions that call Foundry models, and default mirroring into OneLake as Delta. The region list is not named in the announcement.",
+     "w": "A candidate home for RAG and operational data that today needs a separate vector store plus a Databricks/Fabric ingestion pipeline. Before any SAB decision, confirm an EU region, customer-managed keys and how in-database model calls are logged and governed.",
+     "l": [
+      {
+       "t": "Microsoft Tech Community, 17 Nov 2026",
+       "u": "https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498"
+      }
+     ]
+    },
+    {
+     "id": "ms-azure-local-sovereign",
+     "h": "GA (Ignite follow-up): Foundry Local, confidential VMs and GitHub Enterprise Local on Azure Local for sovereign private cloud",
+     "date": "17 Nov / 6 Dec",
+     "flag": {
+      "k": "ctx",
+      "t": "GA / preview"
+     },
+     "s": "Foundry Local (on-premises model inference), AMD SEV-SNP confidential VMs, SQL Server and GitHub Enterprise Local are GA on Azure Local; the Foundry agent service, connected-to-disconnected migration, DocumentDB and Blob Storage are in preview. GitHub Enterprise Local falls back to Foundry Local models when disconnected.",
+     "w": "Gives a sovereign or exit-strategy option for sensitive GenAI workloads (e.g. inference over customer data on our own hardware in Greece). Worth one slide in the DORA exit-strategy and concentration-risk discussion, alongside the EBA's 72% finding.",
+     "l": [
+      {
+       "t": "Microsoft Tech Community, 17 Nov 2026",
+       "u": "https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cncf",
+   "n": "11",
+   "title": "Cloud native insights (CNCF & SlashData)",
+   "short": "CNCF",
+   "quiet": "CNCF news in the window (CRI-O dropping container-level restore, a KubeVirt lab rebuild) has no bearing on our stack. No new CNCF report was published.",
+   "items": [
+    {
+     "id": "cncf-takeaway-consolidation",
+     "h": "Architect's takeaway: developers are consolidating deployment targets, from 2.0 to 1.7 on average in six months",
+     "date": "Q3 2026 report",
+     "flag": {
+      "k": "ctx",
+      "t": "Architect's takeaway"
+     },
+     "s": "The State of Cloud Native Development Q3 2026 finds the average number of deployment types per developer fell from 2.0 to 1.7 between Q1 and Q3 2026. Multicloud fell from a 26% peak to 21% and on-premises from 43% to 33%, while hybrid among backend developers has held steady at about 24% since 2023. 12% of backend developers still deploy to mainframes. The authors read it as consolidation of deployment complexity, not a retreat from cloud.",
+     "w": "Supports a deliberate two-target model: Azure/AKS plus the IBM i core, with hybrid integration as a designed pattern, not a transition state. The SAB should resist multicloud for its own sake and meet DORA exit requirements through portability (Kubernetes, OpenTelemetry, OpenTofu, standard Kafka APIs) and a tested exit plan rather than running live on a second cloud.",
+     "l": [
+      {
+       "t": "CNCF State of Cloud Native Development Q3 2026 (PDF)",
+       "u": "https://www.cncf.io/wp-content/uploads/2026/11/DN32-State-of-Cloud-Native-Development-261012-Updates.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "deadlines": [
+  {
+   "iso": "2026-12-08",
+   "label": "8 Dec 2026",
+   "item": "Patch Tuesday: first .NET security release with no fixes for .NET 8 or 9",
+   "owner": "Dev / Platform"
+  },
+  {
+   "iso": "2026-12-09",
+   "label": "9 Dec 2026",
+   "item": "Digital euro trilogue (reported; date unconfirmed)",
+   "owner": "Payments"
+  },
+  {
+   "iso": "2026-12-10",
+   "label": "Dec 2026",
+   "item": "ESAs' annual refresh of the DORA critical ICT provider list (date unconfirmed)",
+   "owner": "Vendor risk"
+  },
+  {
+   "iso": "2026-12-15",
+   "label": "15–16 Dec 2026",
+   "item": "QCon AI New York",
+   "owner": "Architecture / AI"
+  },
+  {
+   "iso": "2026-12-16",
+   "label": "16 Dec 2026",
+   "item": "Digital euro trilogue (reported)",
+   "owner": "Payments"
+  },
+  {
+   "iso": "2026-12-20",
+   "label": "Dec 2026",
+   "item": "EBA final draft ITS on supervisory reporting",
+   "owner": "Regulatory reporting"
+  },
+  {
+   "iso": "2026-12-21",
+   "label": "Dec 2026 – Jan 2027",
+   "item": "PSD3/PSR Official Journal publication expected",
+   "owner": "Payments / Compliance"
+  },
+  {
+   "iso": "2026-12-31",
+   "label": "31 Dec 2026",
+   "item": "EBA consultation on operational risk management RTS closes",
+   "owner": "Op risk / Architecture"
+  },
+  {
+   "iso": "2026-12-31",
+   "label": "31 Dec 2026",
+   "item": "Target for political agreement on the digital euro regulation",
+   "owner": "Payments"
+  },
+  {
+   "iso": "2027-01-01",
+   "label": "1 Jan 2027",
+   "item": "Azure AI Gateway paid billing starts",
+   "owner": "Cloud / Architecture"
+  },
+  {
+   "iso": "2027-01-04",
+   "label": "4 Jan 2027",
+   "item": "EBA consultation on joint-decision ITS closes",
+   "owner": "Risk"
+  },
+  {
+   "iso": "2027-01-12",
+   "label": "12 Jan 2027",
+   "item": "Patch Tuesday (.NET 10 and 11 servicing)",
+   "owner": "Dev / Platform"
+  },
+  {
+   "iso": "2027-01-15",
+   "label": "Jan 2027",
+   "item": "Purview enhanced classification GA; Copilot prompt DLP previews",
+   "owner": "Security / Data"
+  },
+  {
+   "iso": "2027-01-20",
+   "label": "Jan 2027",
+   "item": "2027 EU-wide stress test formally starts",
+   "owner": "Risk / Data"
+  },
+  {
+   "iso": "2027-01-22",
+   "label": "22 Jan 2027",
+   "item": "QCon Architect certification cohort starts",
+   "owner": "Team development"
+  },
+  {
+   "iso": "2027-02-15",
+   "label": "Feb 2027",
+   "item": "ECB IT Risk Questionnaire",
+   "owner": "Risk / IT"
+  }
+ ],
+ "agenda": [
+  {
+   "b": "Vendor software supply chain after Avaloq.",
+   "p": "Ask IBM, TIBCO and our payment and card vendors how release packages are signed and distributed, and how we verify them on receipt. Add signature and hash checks to our own pipelines, NuGet and container feeds, and record the answers in the DORA register of information."
+  },
+  {
+   "b": "AI concentration and exit.",
+   "p": "Use the EBA's 72% figure to review our Azure OpenAI dependency: a second model family behind the AI Gateway, rerunnable evaluation sets, and a sovereign fallback option (Foundry Local on Azure Local) costed for the exit plan."
+  },
+  {
+   "b": "Policy outside the agent.",
+   "p": "Adopt as a design rule that agent tool permissions are declarative policy enforced at APIM / AI Gateway, with session-level limits and tests. Ask Microsoft how Agent 365 and the MCP firewall support this."
+  },
+  {
+   "b": "Post-quantum readiness.",
+   "p": "Start a cryptographic inventory in Q1 2027 (APIM and AKS TLS, HSM keys, IBM i and TIBCO certificates, partner links) to meet the EBA's end-2030 target for high-risk uses."
+  }
+ ]
+}
