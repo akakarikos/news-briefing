@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-10",
+ "issueNo": 10,
+ "title": "Fintech & Architecture Briefing — Thursday 10 Dec 2026",
+ "window": "7 – 9 Dec 2026",
+ "docUrl": "https://claude.ai/artifact/9uwoDggwEGhVQgUZJ435Rq",
+ "note": "Thursday edition covering Monday 7 Dec to Wednesday 9 Dec 2026. Nothing from issue 9 is repeated. One cluster starts just before the window: the Anthropic–OpenAI joint statement on AI-found cryptography weaknesses (5 Dec) was not in issue 9, and Anthropic's new safeguards followed on 8 Dec, so it is included and marked. Both one-time catch-ups (Ignite, CNCF) ran in earlier issues. I ran 20 searches and fetched the ECB speech, the Anthropic statement, the CNCF blog, BleepingComputer articles, the InfoQ feeds and articles, the Azure Updates RSS feed, the Microsoft Security blog feed and the Medium tag feeds directly. This session's network policy blocks news.azure.com (news.microsoft.com/tag/azure was not reachable either), azure.microsoft.com, devblogs.microsoft.com and rapid7.com, so the .NET servicing item rests on search excerpts and the NemesIIS item on BleepingComputer's report rather than the MSRC advisory. EBA email-alert pages for 7–9 Dec opened without content, so I found no new EBA texts. InfoQ's .NET feed had nothing in the window; the November Software Architects' Newsletter has no public archive page, so it is skipped. Medium summaries come from feed previews. Sections 2, 3, 5, 6 and 7 were quiet. Merged 9 overlapping posts into 4 items. The editable copy is an HTML page, because the Docs connector is not attached. No Projects tool was available, so the Projects copy and the backfill were skipped.",
+ "sixty": [
+  {"t": "Patch IIS now: NemesIIS (CVE-2026-142748, CVSS 9.8) is a one-request, pre-auth RCE in ASP.NET on .NET Framework, fixed on 8 Dec and exploited from the same night. A second IIS flaw (IIS2Bleed) can leak machineKeys and connection strings over HTTP/2 and HTTP/3.", "id": "nemesiis-rce"},
+  {"t": "HashiCorp suspended HCP Terraform after a breach of its cloud and CI systems (detected 5 Dec); provider repositories were in scope. Pin provider versions and pause automated upgrades.", "id": "hashicorp-hcp-breach"},
+  {"t": "Cryptography: Anthropic and OpenAI say their models found mathematical weaknesses in some widely used public-key cryptography; NIST post-quantum standards are unaffected. The ECB's Elderson tells banks to map cryptographic dependencies now, and the ECB has started asking.", "id": "ai-crypto-weakness"},
+  {"t": ".NET 10.0.16 and 11.0.1 (8 Dec) fix about 26 CVEs, including a 9.8 QUIC flaw and a NuGet package-source-mapping bypass. .NET 8 and 9 got no fixes.", "id": "dotnet-dec-servicing"},
+  {"t": "InfoQ pick: PayPal's MCP gateway fronts ~200 MCP servers and 3,318 tools, re-checking authorisation at execution time, not just at login.", "id": "paypal-mcp-gateway"},
+  {"t": "Azure: post-quantum hybrid TLS (X25519MLKEM768) is GA on App Service and Functions. CNCF: treat telemetry as untrusted input before agents act on it.", "id": "azure-pq-tls"}
+ ],
+ "sections": [
+  {
+   "id": "reg", "n": "1", "title": "European regulation & supervision", "short": "Regulation",
+   "quiet": "Also: the European Parliament's plenary vote on PSD3/PSR is indicated for 14 Dec (date from the Legislative Observatory as reported; not confirmed). The EBA email alerts for 7–9 Dec opened without content and I found no new DORA, AMLA or AI Act texts in the window.",
+   "items": [
+    {
+     "id": "ecb-elderson-ai-crypto",
+     "h": "ECB's Elderson: 85% of supervised banks use GenAI, 40% of major DORA incidents start at third parties, and banks must map their cryptography now",
+     "date": "9 Dec",
+     "flag": {"k": "watch", "t": "Supervisory focus"},
+     "s": "In a speech in Aosta, ECB Supervisory Board Vice-Chair Frank Elderson said 85% of banks under ECB supervision now use generative AI (45% in 2024) and that around 40% of major incidents reported under DORA by significant banks originate at third-party providers. Frontier models can find and exploit vulnerabilities at machine speed, so banks should shrink attack surfaces and patch faster. On cryptography, banks should already be identifying dependencies and building post-quantum roadmaps; the ECB has begun engaging banks on cryptographic preparedness. The CEO action plans on AI-enabled cyber threats (due end-October) are under review, with a workshop in early 2027 and published observations in Q1 2027; 2027 deep dives will cover data-centre and hyperscaler lending.",
+     "w": "Expect JST questions on two fronts in 2027: a cryptographic inventory with a migration roadmap, and how fast we patch internet-facing systems (this week's IIS flaws are the test case). Elderson's board question — if a critical provider failed tomorrow, which services keep running and for how long — should be answered for Azure, IBM i and TIBCO in our DORA exit plans.",
+     "l": [{"t": "ECB speech, Frank Elderson, 9 Dec 2026", "u": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261209~e64049f200.en.html"}]
+    }
+   ]
+  },
+  {
+   "id": "pay", "n": "2", "title": "Payments", "short": "Payments",
+   "quiet": "No digital euro political agreement was reported in the window; press reports put the next trilogue on 16 Dec, against the year-end target. No Wero, EPC, TIPS or SEPA Inst releases in the window.",
+   "items": []
+  },
+  {
+   "id": "gr", "n": "3", "title": "Greece", "short": "Greece",
+   "quiet": "No Bank of Greece, HBA, DIAS/IRIS or systemic-bank technology announcements for 7–9 Dec.",
+   "items": []
+  },
+  {
+   "id": "sec", "n": "4", "title": "Payment & banking security", "short": "Security",
+   "quiet": "Also on 9 Dec: SAP fixed maximum-severity flaws in Commerce Cloud and its API Gateway, and Ivanti warned of a maximum-severity RCE in its ITSM product. Check both against the CMDB.",
+   "items": [
+    {
+     "id": "nemesiis-rce",
+     "h": "NemesIIS (CVE-2026-142748): pre-auth RCE in ASP.NET on .NET Framework, exploited within hours of the 8 Dec patch",
+     "date": "8–9 Dec",
+     "flag": {"k": "urgent", "t": "Patch now"},
+     "s": "A critical (CVSS 9.8) flaw in ASP.NET on .NET Framework 3.5 and 4.6.2–4.8.1 lets one unauthenticated HTTP request run code on IIS in the default configuration, across Windows Server 2016–2025 (the researcher says back to 2012). ASP.NET Core and .NET 5+ are not affected. Microsoft shipped fixes on 8 Dec (reboot required) and Azure WAF rules for those who cannot patch. After a partial public PoC the same day, Huntress saw about 400 IIS servers at 200 organisations compromised, with discovery commands and a RAT dropped; the CVE was reportedly added to CISA's KEV list on 9 Dec.",
+     "w": "Anything we still run on IIS with .NET Framework — legacy web channels, admin portals, vendor products, intranet apps — is in scope today. Patch internet-facing servers first, put the WAF rule on App Gateway/Front Door in front of anything that waits, and hunt for child processes of w3wp.exe since 8 Dec. It also strengthens the case for finishing the move to ASP.NET Core on AKS.",
+     "l": [{"t": "BleepingComputer, 9 Dec 2026", "u": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"}]
+    },
+    {
+     "id": "iis2bleed",
+     "h": "IIS2Bleed (CVE-2026-145705): http.sys memory leak over HTTP/2 and HTTP/3 can expose machineKeys, connection strings and lead to RCE",
+     "date": "9 Dec",
+     "flag": {"k": "urgent", "t": "Patch and rotate"},
+     "s": "A bug in how the Windows HTTP kernel driver handles unsatisfiable range requests over HTTP/2 and HTTP/3 leaks process memory to unauthenticated clients; HTTP/1.1 is not affected. In lab tests researchers pulled an ASP.NET machineKey in 36 requests and reached RCE via forged ViewState, and pulled a full web.config with a SQL password in 45. It was fixed in the 8 Dec Patch Tuesday; no in-the-wild exploitation was reported. Patching does not invalidate keys already leaked.",
+     "w": "Same IIS estate as NemesIIS, but a different fix list: if a server cannot be patched at once, disable HTTP/2 and HTTP/3 in http.sys. Rotate machineKeys and any secrets in web.config on exposed servers, and use this to push connection strings out of config files into managed identity and Key Vault.",
+     "l": [{"t": "BleepingComputer, 9 Dec 2026", "u": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"}]
+    },
+    {
+     "id": "hashicorp-hcp-breach",
+     "h": "HashiCorp suspends HCP Terraform after a breach of its cloud environment and CI systems",
+     "date": "9 Dec",
+     "flag": {"k": "urgent", "t": "Supply chain"},
+     "s": "HashiCorp (IBM) says attackers accessed its cloud environment; it first saw malicious activity in its CI systems on 5 Dec and has suspended HCP Terraform. Days earlier, two compromised bot accounts were used to steal credentials from 12 GitHub repositories, including Vault, Packer and the AWS, Google Cloud and Azure Terraform providers; release keys and signing-service credentials were reportedly among them. HashiCorp says it found no compromise of its signing key and no unauthorised signing between 4 and 8 Dec, and that self-managed deployments are unaffected. It advises pinning dependencies, using official channels only and pausing automated upgrades.",
+     "w": "Our Azure landing zones and AKS clusters are built with the azurerm provider. Lock provider versions and hashes (.terraform.lock.hcl), mirror providers internally, pause Dependabot/Renovate upgrades for Terraform until HashiCorp closes this, and check whether any team uses HCP Terraform state or runs. Record HashiCorp/IBM as an ICT supplier in the DORA register if it is not there.",
+     "l": [{"t": "BleepingComputer, 9 Dec 2026", "u": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"}]
+    },
+    {
+     "id": "ai-crypto-weakness",
+     "h": "Anthropic and OpenAI: frontier models found mathematical weaknesses in some widely used cryptography; NIST post-quantum standards unaffected (5 Dec, follow-up 8 Dec)",
+     "date": "5–8 Dec",
+     "flag": {"k": "watch", "t": "Crypto agility"},
+     "s": "In a joint statement on 5 Dec (just before this window and not in issue 9), Anthropic and OpenAI said researchers at each company independently found weaknesses in the mathematics of some internet cryptography while testing unreleased models. They do not name the algorithms, call it no immediate threat to the public, reported it to the US government, and are pulling their own post-quantum migration forward to H1 2027. Press reports point at elliptic-curve cryptography, which neither company confirms. On 8 Dec Anthropic added safeguards so its models will not help build new attacks on widely used cryptography.",
+     "w": "Whatever the algorithm, the practical answer is the same as the EBA's and ECB's: know where we use RSA and ECC (APIM and AKS TLS, mTLS to partners, HSM keys, card and SWIFT links, IBM i and TIBCO certificates) and be able to swap them. Treat an unconfirmed ECC weakness as a reason to bring the crypto inventory into Q1 2027 and to prefer hybrid post-quantum TLS where the platform offers it (see section 10).",
+     "l": [{"t": "Anthropic, joint statement on cryptography, 5 Dec 2026", "u": "https://www.anthropic.com/news/joint-statement-cryptography"}]
+    }
+   ]
+  },
+  {
+   "id": "arch", "n": "5", "title": "Solution architecture & backend", "short": "Architecture",
+   "quiet": "No material Confluent, TIBCO, IBM i, Databricks, Informatica or Appian news in the window. Architecture write-ups are in section 8; Azure items in section 10; the HashiCorp breach is in section 4.",
+   "items": []
+  },
+  {
+   "id": "ai", "n": "6", "title": "Enterprise AI in banking", "short": "AI",
+   "quiet": "No new European bank GenAI production deployments or EBA/BIS/FSB AI guidance in the window. The ECB's 85% GenAI-adoption figure is in section 1 and the PayPal MCP gateway in section 8.",
+   "items": []
+  },
+  {
+   "id": "ind", "n": "7", "title": "Industry moves", "short": "Industry",
+   "quiet": "No material core-banking deals or European fintech funding rounds announced 7–9 Dec.",
+   "items": []
+  },
+  {
+   "id": "infoq", "n": "8", "title": "From InfoQ", "short": "InfoQ",
+   "quiet": "No .NET pick: InfoQ's .NET feed had nothing in the window. The November Software Architects' Newsletter has no public archive page, so it is skipped.",
+   "items": [
+    {
+     "id": "paypal-mcp-gateway",
+     "h": "AI architecture: PayPal's MCP gateway handles 3.6M tool calls across nearly 200 servers",
+     "date": "9 Dec",
+     "flag": null,
+     "s": "PayPal built one gateway in front of about 200 internal MCP servers and 3,318 tools. Users come in through enterprise SSO, agents get narrower scoped policies, and authorisation is checked at discovery and again at execution, per server and per tool. Server onboarding includes source and dependency checks and inspection of tool descriptions for hidden instructions. Instead of loading thousands of schemas into the model, the gateway exposes two meta-tools, tool_search and execute_tool. PayPal says identity, authorisation and onboarding took far more work than request forwarding.",
+     "w": "A reference design for our APIM / AI Gateway as the single MCP entry point: Entra identity carried per request, a check at call time not just at connect time, and an onboarding review that scans tool metadata for prompt injection. The search-then-execute meta-tool pattern is worth copying before our tool catalogue grows.",
+     "l": [{"t": "InfoQ, 9 Dec 2026", "u": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/"}]
+    },
+    {
+     "id": "sealed-decision-manifests",
+     "h": "AI architecture: dependable decisions from probabilistic models — distributional guarantees and sealed decision manifests",
+     "date": "8 Dec",
+     "flag": null,
+     "s": "This article, the opening of a new InfoQ series, argues you cannot make a model deterministic, but you can promise that for a class of inputs it is acceptable a stated share of the time, varies within limits, and escalates under defined conditions. Each material decision writes a content-addressed, append-only manifest of inputs, retrieved evidence, policy, model, prompt and tool versions, checks, outcome and reviewer action. Release gates use boundary flip rate, false-clear rate and human override rate on golden test sets, and the model never changes legally consequential state itself.",
+     "w": "This maps directly to AI Act Article 15 and to model-risk evidence for credit, AML and complaints use cases: the manifest is the audit trail a supervisor will ask for when a rerun gives a different answer. Propose it as the logging standard for GenAI decisions on Azure (immutable storage, retention equal to the case).",
+     "l": [{"t": "InfoQ, 8 Dec 2026", "u": "https://www.infoq.com/articles/dependable-ai-sealed-decision-manifests/"}]
+    },
+    {
+     "id": "wise-architecture",
+     "h": "Architecture & Design: how Wise evolved 900+ microservices into reusable payment building blocks",
+     "date": "9 Dec",
+     "flag": null,
+     "s": "In a QCon London talk, Wise staff engineer Andrei Tognolo traces how payin, payout and fincrime blocks built around a central 'transfer' entity had to become modules as new transaction types arrived. The red flags: a provider that depends on its clients, and a provider that exposes its internals. About 30 payment methods are now plug-ins on a payin platform that depends on nothing above it, and sanctions screening was split out of fincrime as its own block. Reusing the transfer entity shipped faster but left lasting debt, such as fees shown as transfers in transaction history.",
+     "w": "Directly relevant to our payment hub (SEPA Inst, IRIS, cards, and later the digital euro): design each block as if sold to other teams, make clients push data to providers, and watch for one entity quietly becoming the model for every new product. A good checklist for SAB reviews of new payment flows.",
+     "l": [{"t": "InfoQ presentation, 9 Dec 2026", "u": "https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity/"}]
+    }
+   ]
+  },
+  {
+   "id": "medium", "n": "9", "title": "Top 3 from Medium", "short": "Medium",
+   "items": [
+    {
+     "id": "medium-entra-sql",
+     "h": "Delete the Password From Your Azure SQL Connection String: Microsoft Entra ID Authentication — Suyambulingam (tag: azure)",
+     "date": "9 Dec",
+     "flag": null,
+     "s": "A walk-through of managed identities for applications, MFA for people, and the switch that turns SQL logins off entirely on Azure SQL. Summary from the feed preview; may be member-only.",
+     "w": "IIS2Bleed showed how a leaked web.config hands over a SQL password. Entra-only authentication with managed identity for our .NET services on AKS removes that secret altogether; make it the default in the platform baseline.",
+     "l": [{"t": "Medium — Suyambulingam", "u": "https://medium.com/@suyambulingam2025/delete-the-password-from-your-azure-sql-connection-string-microsoft-entra-id-authentication-in-6793451fce22"}]
+    },
+    {
+     "id": "medium-slow-agent",
+     "h": "How to Debug a Slow AI Agent in Production, From Tool Call to Business Impact — Dave R (tag: azure)",
+     "date": "9 Dec",
+     "flag": null,
+     "s": "Traces one incident through Azure Monitor, from the failing tool call to its root cause and the revenue at risk, using trace analytics and health models. Summary from the feed preview; may be member-only.",
+     "w": "Agent incidents need the same runbook as any service: tool-call spans in OpenTelemetry, a health model tied to a business outcome, and clear on-call decisions. Use it as a template before our first agent goes customer-facing.",
+     "l": [{"t": "CodeX (Medium) — Dave R", "u": "https://medium.com/codex/debug-slow-ai-agent-production-azure-monitor-trace-analytics-health-models-08b663804c9f"}]
+    },
+    {
+     "id": "medium-overselling",
+     "h": "Three Items, Ten Buyers: How to Stop Overselling Stock — Abhishek Kumar (tag: dotnet)",
+     "date": "9 Dec",
+     "flag": null,
+     "s": "Shows why read-then-update loses writes under concurrency and the one-line conditional SQL update that fixes it, with a small C# test. Summary from the feed preview.",
+     "w": "Swap 'stock' for 'available balance' or 'card limit' and it is the classic double-spend bug. Worth a check in our .NET services that keep limits or balances outside the IBM i core, and a concurrency test in the CI template.",
+     "l": [{"t": "Medium — Abhishek Kumar", "u": "https://medium.com/@abhibhaiofficial/three-items-ten-buyers-how-to-stop-overselling-stock-3a3b3061fb7c"}]
+    }
+   ]
+  },
+  {
+   "id": "microsoft", "n": "10", "title": "Microsoft & Azure", "short": "Microsoft",
+   "quiet": "Also: Azure Databricks workspaces can now open Databricks support cases directly (preview, 7 Dec), and the azure_ai/pgvector/pg_diskann stack supports PostgreSQL 19 on Flexible Server (preview, 9 Dec). No Azure retirements were announced 7–9 Dec. The .NET Framework fix for NemesIIS is in section 4.",
+   "items": [
+    {
+     "id": "dotnet-dec-servicing",
+     "h": ".NET 10.0.16 and .NET 11.0.1 servicing (8 Dec): about 26 CVEs, a 9.8 QUIC flaw and a NuGet source-mapping bypass",
+     "date": "8 Dec",
+     "flag": {"k": "urgent", "t": "Patch"},
+     "s": "December's servicing releases fix roughly 26 CVEs across .NET 10 and 11, mostly denial-of-service issues in ASP.NET Core, plus an elevation-of-privilege and an information-disclosure fix. The highest-rated is a memory-safety bug in Microsoft QUIC (CVE-2026-135352, CVSS 9.8). In the .NET 10 SDK, NuGet could restore a package from an unintended source despite package source mapping (CVE-2026-136567). Some fixes ship as NuGet packages that need a rebuild, such as Microsoft.AspNetCore.Grpc.JsonTranscoding. .NET 8 and 9 received nothing.",
+     "w": "Rebuild and redeploy every .NET 10/11 service on AKS with the new base images this sprint, update the SDK on build agents first (the NuGet bug is a dependency-confusion risk), and bump the affected packages. Any service still on .NET 8 or 9 is now carrying unpatched CVEs; list them for the SAB.",
+     "l": [{"t": ".NET Blog, December 2026 servicing updates", "u": "https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/"}]
+    },
+    {
+     "id": "azure-pq-tls",
+     "h": "GA: post-quantum hybrid TLS key exchange for Azure App Service and Azure Functions",
+     "date": "7 Dec",
+     "flag": {"k": "ctx", "t": "GA"},
+     "s": "App Service and Functions are rolling out post-quantum TLS in public Azure: compatible TLS 1.3 clients automatically negotiate the hybrid X25519MLKEM768 key exchange, which combines classical X25519 with ML-KEM-768. No configuration change is needed on the app side.",
+     "w": "A first concrete defence against harvest-now-decrypt-later on our Azure-hosted endpoints. Check which of our App Service and Functions endpoints and clients (mobile app, partner SDKs) already negotiate it, and ask Microsoft for the roadmap on Application Gateway, Front Door, APIM and AKS ingress, where most of our traffic actually terminates.",
+     "l": [{"t": "Azure Updates, 7 Dec 2026", "u": "https://azure.microsoft.com/updates?id=582748"}]
+    },
+    {
+     "id": "horizondb-terraform",
+     "h": "GA: Terraform support for Azure HorizonDB (Ignite follow-up)",
+     "date": "7 Dec",
+     "flag": {"k": "ctx", "t": "GA"},
+     "s": "The azurerm provider now manages Azure HorizonDB resources declaratively, so the PostgreSQL service announced at Ignite (covered in issue 9) can be provisioned through infrastructure as code.",
+     "w": "Removes one blocker for a HorizonDB pilot, since our landing zones are Terraform-only. Given the HashiCorp breach, pin the provider version that adds it rather than upgrading blindly.",
+     "l": [{"t": "Azure Updates, 7 Dec 2026", "u": "https://azure.microsoft.com/updates?id=578291"}]
+    }
+   ]
+  },
+  {
+   "id": "cncf", "n": "11", "title": "Cloud native insights (CNCF & SlashData)", "short": "CNCF",
+   "quiet": "No new CNCF or SlashData report was published in the window, so this edition carries two CNCF news items and no new Architect's takeaway.",
+   "items": [
+    {
+     "id": "cncf-zero-trust-telemetry",
+     "h": "CNCF news: zero-trust telemetry — stopping poisoning attacks on observability pipelines",
+     "date": "9 Dec",
+     "flag": null,
+     "s": "Two CNCF Ambassadors describe how manipulated telemetry entering through normal collection paths can mislead operators and the AI agents that now act on it: by steering tail sampling to drop the traces that matter, by spreading false metrics through Prometheus federation, or through broad query access that leaks secrets and feeds injected text to AI analysis. Their controls: authenticated OpenTelemetry receivers and input validation, protected sampling attributes, mTLS via cert-manager, default-deny NetworkPolicy, Cilium/Hubble flow checks, Falco, and fine-grained read access. mTLS proves who sent the data, not that it is true.",
+     "w": "As we add AI-assisted operations on top of Azure Monitor and our OTel collectors on AKS, telemetry becomes an input to automated action. Treat it as untrusted, lock down who can write to the collectors, and keep any agent that reads logs read-only, with no remediation rights without approval.",
+     "l": [{"t": "CNCF blog, 9 Dec 2026", "u": "https://www.cncf.io/blog/2026/12/09/zero-trust-telemetry-stopping-ai-powered-poisoning-attacks-on-observability-pipelines/"}]
+    },
+    {
+     "id": "cncf-runtime-ownership",
+     "h": "CNCF news: is the language runtime part of the app or the platform? Image volumes, stable since Kubernetes 1.36, make it a choice",
+     "date": "8 Dec",
+     "flag": null,
+     "s": "The post compares three patterns: the runtime baked into each app image (the default); an approved runtime image with the app mounted read-only through Kubernetes image volumes, stable since 1.36; and node-resident runtimes through a containerd shim and RuntimeClass. Separating the runtime lets the platform team patch once and prove which runtime each pod ran, at the cost of more platform tooling and, for the shim, privileged node components that managed clusters may not allow.",
+     "w": "This month's .NET servicing means rebuilding every service image. Image volumes could let the platform team roll an approved .NET runtime independently of app releases on AKS. Worth a spike once AKS supports image volumes, weighed against our current automated base-image rebuilds.",
+     "l": [{"t": "CNCF blog, 8 Dec 2026", "u": "https://www.cncf.io/blog/2026/12/08/is-your-language-runtime-part-of-the-app-or-part-of-the-platform/"}]
+    }
+   ]
+  }
+ ],
+ "deadlines": [
+  {"iso": "2026-12-14", "label": "14 Dec 2026", "item": "European Parliament plenary vote on PSD3/PSR (indicative)", "owner": "Payments / Compliance"},
+  {"iso": "2026-12-15", "label": "15–16 Dec 2026", "item": "QCon AI New York", "owner": "Architecture / AI"},
+  {"iso": "2026-12-16", "label": "16 Dec 2026", "item": "Digital euro trilogue (reported)", "owner": "Payments"},
+  {"iso": "2026-12-20", "label": "Dec 2026", "item": "ESAs' annual refresh of the DORA critical ICT provider list (date unconfirmed)", "owner": "Vendor risk"},
+  {"iso": "2026-12-31", "label": "31 Dec 2026", "item": "EBA consultation on operational risk management RTS closes", "owner": "Op risk / Architecture"},
+  {"iso": "2026-12-31", "label": "31 Dec 2026", "item": "Target for political agreement on the digital euro regulation", "owner": "Payments"},
+  {"iso": "2027-01-01", "label": "1 Jan 2027", "item": "Azure AI Gateway paid billing starts", "owner": "Cloud / Architecture"},
+  {"iso": "2027-01-04", "label": "4 Jan 2027", "item": "EBA consultation on joint-decision ITS closes", "owner": "Risk"},
+  {"iso": "2027-01-12", "label": "12 Jan 2027", "item": "Patch Tuesday (.NET 10 and 11 servicing)", "owner": "Dev / Platform"},
+  {"iso": "2027-01-15", "label": "Jan 2027", "item": "Purview enhanced classification GA; Copilot prompt DLP previews", "owner": "Security / Data"},
+  {"iso": "2027-01-20", "label": "Jan 2027", "item": "2027 EU-wide stress test formally starts", "owner": "Risk / Data"},
+  {"iso": "2027-01-22", "label": "22 Jan 2027", "item": "QCon Architect certification cohort starts", "owner": "Team development"},
+  {"iso": "2027-02-15", "label": "Feb 2027", "item": "ECB IT Risk Questionnaire", "owner": "Risk / IT"},
+  {"iso": "2027-03-15", "label": "Early 2027 / Q1 2027", "item": "ECB workshop on AI-enabled cyber threats; ECB publishes observations on banks' action plans", "owner": "CISO / Architecture"}
+ ],
+ "agenda": [
+  {"b": "IIS and .NET Framework estate, this week.", "p": "Confirm every IIS server running .NET Framework is patched for NemesIIS and IIS2Bleed, rotate machineKeys and web.config secrets on exposed hosts, and report how long internet-facing patching took. Use the result to set a firm retirement date for the remaining .NET Framework web apps and for services still on .NET 8/9."},
+  {"b": "Cryptographic inventory and agility.", "p": "With the ECB now asking and an unconfirmed ECC weakness in the news, bring the crypto inventory forward to Q1 2027 (APIM and AKS TLS, partner mTLS, HSM keys, cards, SWIFT, IBM i and TIBCO certificates) and adopt hybrid post-quantum TLS as the default wherever Azure offers it."},
+  {"b": "Infrastructure-as-code supply chain after HashiCorp.", "p": "Pin and mirror Terraform providers, pause automated upgrades, confirm whether HCP Terraform is used anywhere, and add HashiCorp/IBM to the DORA register of information if missing."},
+  {"b": "AI governance pattern: MCP gateway plus decision manifests.", "p": "Adopt PayPal-style execution-time authorisation at APIM / AI Gateway for all MCP traffic, and sealed, append-only decision manifests as the logging standard for any GenAI system that influences a customer decision."}
+ ]
+}

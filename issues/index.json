@@ -1,6 +1,11 @@
 {
- "latest": "2026-12-07",
+ "latest": "2026-12-10",
  "issues": [
+  {
+   "date": "2026-12-10",
+   "issueNo": 10,
+   "title": "Fintech & Architecture Briefing — Thursday 10 Dec 2026"
+  },
   {
    "date": "2026-12-07",
    "issueNo": 9,
